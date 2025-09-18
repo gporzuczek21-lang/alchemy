@@ -1,29 +1,30 @@
-from sqlalchemy import Table, Column, Integer, String, Text, Float, SmallInteger, Date, MetaData
+from sqlalchemy import Table, Column, Integer,ForeignKey, Float, Text, String, MetaData
 from sqlalchemy import create_engine
 
-engine = create_engine('sqlite:///database.db')
+engine = create_engine('sqlite:///database02.db')
 
 meta = MetaData()
 
-clean_stations = Table(
-   'clean_stations', meta,
+clean_station = Table(
+   'clean_station', meta,
    Column('id', Integer, primary_key=True),
    Column('station', String),
    Column('latitude', Float),
    Column('longitude', Float),
-   Column('elevation', SmallInteger),
+   Column('elevation', Integer),
    Column('name', Text),
    Column('contry', String),
    Column('state', String),
 )
-clean_measure = Table(
-    'clean_measure', meta,
+
+clean_measures = Table(
+    'clean_measures', meta,
    Column('id', Integer, primary_key=True),
-   Column('date', Date),
+   Column("station", String, ForeignKey("clean_station.station")),
+   Column('data', String),
    Column('precip', Float),
-   Column('tobs', SmallInteger),
+   Column('tobs', Integer),
 )
 
 meta.create_all(engine)
 print(engine.table_names())
-
